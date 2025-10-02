@@ -81,7 +81,7 @@ async def ask_owner_for_winner(owner_user, giveaway_msg, duration_seconds):
     try:
         dm = await owner_user.create_dm()
         await dm.send(
-            f"✅ Giveaway started for Giveaway started for **{giveaway_msg.embeds[0].title if giveaway_msg.embeds else 'a prize'}**.\n"
+            f"✅ Giveaway started for  **{giveaway_msg.embeds[0].title if giveaway_msg.embeds else 'a prize'}**.\n"
             "Who should be the winner? Reply in this DM with a mention (e.g. @User) or user ID. "
             "If you do NOT reply before the giveaway ends, the bot will choose randomly from entrants."
         )
@@ -180,7 +180,7 @@ async def gstart(ctx, duration: str, *, prize: str):
     # Start the end timer
     bot.loop.create_task(handle_giveaway_end(giveaway_msg.id, seconds))
 
-    await ctx.reply(f"Giveaway started for **{prize}** and will end in {duration}.")
+    await ctx.reply(f" @everyone Join for **{prize}** and Must follow us on Kick.")
 
 async def handle_giveaway_end(message_id, seconds):
     await asyncio.sleep(seconds)
@@ -323,4 +323,5 @@ if __name__ == "__main__":
         print("Missing DISCORD_TOKEN or OWNER_ID in environment. Create a .env file with them.")
     else:
         # The Windows fix logic is now at the top of the file
+
         bot.run(TOKEN)
